@@ -1,0 +1,64 @@
+# =========================
+# F1 Data Analysis - Git Ignore Rules
+# =========================
+
+# --- Python bytecode and cache ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Python tooling and test caches ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# --- Build and packaging artifacts ---
+build/
+dist/
+.eggs/
+*.egg-info/
+pip-wheel-metadata/
+
+# --- Jupyter notebook checkpoints ---
+.ipynb_checkpoints/
+
+# --- IDE and editor temporary files ---
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# --- OS-specific files ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Logs and temporary files ---
+*.log
+*.tmp
+*.temp
+
+# --- Local analysis outputs ---
+# Keep the outputs folder in the repository, but ignore generated artifacts.
+outputs/*.png
+outputs/*.csv
+outputs/**/*.png
+outputs/**/*.csv
+!outputs/.gitkeep
+
+# If you want to publish selected outputs on GitHub, uncomment explicit allow rules below:
+#!outputs/top5_predictions_2023.png
+#!outputs/rf_feature_importances.png
+#!outputs/predictions_2023.csv
+#!outputs/season_features.csv
