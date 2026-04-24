@@ -1,23 +1,33 @@
+from pathlib import Path
 import subprocess
 import sys
 
-def run_script(script_name):
-    print(f"\n{'='*50}\n[RUNNING]: {script_name}\n{'='*50}")
-    result = subprocess.run([sys.executable, script_name])
+
+def run_notebook(notebook_path: Path) -> None:
+    print(f"\n{'=' * 60}\n[RUNNING NOTEBOOK]: {notebook_path}\n{'=' * 60}")
+    command = [
+        sys.executable,
+        "-m",
+        "jupyter",
+        "nbconvert",
+        "--to",
+        "notebook",
+        "--execute",
+        "--inplace",
+        str(notebook_path),
+    ]
+    result = subprocess.run(command)
     if result.returncode != 0:
-        print(f"[ERROR] Failed to run {script_name}! Stopping.")
+        print("[ERROR] Notebook execution failed. Ensure jupyter/nbconvert is installed.")
         sys.exit(1)
-    print(f"[SUCCESS]: {script_name}\n")
+    print("[SUCCESS] Notebook executed successfully.\n")
+
 
 if __name__ == "__main__":
-    scripts = [
-        "phase1_phase2.py",
-        "phase3_feature_engineering.py",
-        "phase4_modeling.py",
-        "phase5_evaluation_insights.py"
-    ]
-    
-    for script in scripts:
-        run_script(script)
-        
-    print("[ALL DONE] The entire pipeline executed successfully! Check the Streamlit Web UI.")
+    notebook = Path("main.ipynb")
+    if not notebook.exists():
+        print(f"[ERROR] Notebook not found: {notebook.resolve()}")
+        sys.exit(1)
+
+    run_notebook(notebook)
+    print("[ALL DONE] The end-to-end notebook pipeline completed successfully.")

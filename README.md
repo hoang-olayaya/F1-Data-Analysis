@@ -57,23 +57,25 @@ We are utilizing 4 primary tables. The focus is on the modern era of F1 (Years: 
 2. It is highly recommended to use a Virtual Environment (`.venv`).
 3. Install the required libraries by running:
    ```bash
-   pip install pandas numpy scikit-learn xgboost matplotlib seaborn
-4. Data Setup: Ensure that the 4 raw Kaggle CSV files (results.csv, races.csv, drivers.csv, constructors.csv) are placed in the root directory of this project.
-5. Execution
-  You can run this project in two ways:
-    Method 1: The Automated Way (Recommended): Run the master script to execute the entire end-to-end pipeline automatically.
+  pip install pandas numpy scikit-learn xgboost matplotlib seaborn jupyter nbconvert
+  ```
+4. Data Setup: Ensure the required CSV files are placed in the project root directory.
 
-      python run_all.py
+### Execution
+You can run this project in two ways:
 
-    Method 2: The Step-by-Step Way: If you want to inspect the output of each phase individually, run the scripts in this exact sequence:
+1. Automated notebook execution:
+  ```bash
+  python run_all.py
+  ```
+  This executes `main.ipynb` from top to bottom and saves the executed notebook.
 
-      python phase1_phase2.py
-      python phase3_feature_engineering.py
-      python phase4_modeling.py
-      ython phase5_evaluation_insights.py
+2. Interactive notebook execution:
+  Open `main.ipynb` in VS Code/Jupyter and run all cells.
 
-6. Expected Output
+### Expected Output
 Upon successful execution, the pipeline will generate:
-  season_features.csv: The aggregated dataset used for training.
-  predictions_2023.csv: The raw probability scores for the 2023 championship.
-  outputs/: A directory containing professional .png visualizations (EDA plots, top 2023 predictions, and Feature Importances).
+- `outputs/season_features.csv`: aggregated season-level modeling dataset.
+- `outputs/predictions_2023.csv`: 2023 championship probability forecasts.
+- `outputs/scenario_predictions_2026.csv`: scenario-based 2026 forecast table.
+- `outputs/*.png`: EDA, evaluation, and scenario visualization charts.
